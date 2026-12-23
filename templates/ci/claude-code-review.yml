@@ -1,0 +1,51 @@
+# Reference GitHub Actions workflow for Principle 9:
+# CI-driven, effort-tiered automated code review with Claude.
+#
+# Setup:
+# 1. Copy to .github/workflows/claude-code-review.yml
+# 2. Configure ANTHROPIC_API_KEY in repository secrets (never commit keys)
+# 3. Adjust action version tag / model and effort policy to match your org.
+
+name: Claude Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  claude-review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Select review effort tier
+        id: tier
+        run: |
+          CHANGED_LINES=$(git diff --shortstat "origin/${{ github.base_ref }}...HEAD" | awk '{print $4 + $6}')
+          if [ "${CHANGED_LINES:-0}" -gt 500 ]; then
+            echo "effort=high" >> "$GITHUB_OUTPUT"
+          elif [ "${CHANGED_LINES:-0}" -lt 50 ]; then
+            echo "effort=low" >> "$GITHUB_OUTPUT"
+          else
+            echo "effort=medium" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Claude Code Review
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Review this pull request at effort level: ${{ steps.tier.outputs.effort }}.
+            Read docs/PRODUCT.md, docs/DESIGN.md, and docs/SECURITY.md if present.
+            Focus on real bugs, edge cases, test gaps, and threat-model risks.
+            Group findings by severity (Critical, Important, Minor) with exact file/line references.
+            Avoid stylistic nitpicks not documented in the repository.

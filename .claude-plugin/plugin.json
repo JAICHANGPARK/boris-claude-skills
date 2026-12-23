@@ -1,0 +1,24 @@
+{
+  "name": "boris-claude-skills",
+  "version": "1.0.0",
+  "description": "Unofficial Claude Code & Antigravity plugin implementing all 12 principles from Boris Cherny's (@bcherny) Dec 23, 2026 Claude Code workflow thread: Projects delegation, cloud readiness, auto mode permissions, nested E2E verify skills, weekly routines, high-level prompting, MCP context, principles/threat-model docs, automated code review & PR stewarding, optimization loops, explainer artifacts, and ambitious scoping.",
+  "author": {
+    "name": "JAICHANGPARK",
+    "url": "https://github.com/JAICHANGPARK"
+  },
+  "homepage": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "repository": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-plugin",
+    "claude-skills",
+    "antigravity",
+    "workflow",
+    "autonomous-coding",
+    "boris-cherny",
+    "routines",
+    "code-review",
+    "verify"
+  ]
+}

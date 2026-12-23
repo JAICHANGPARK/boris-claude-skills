@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Boris Workflow Skills logo">
+  <rect x="14" y="14" width="100" height="100" rx="24" fill="#18181B" stroke="#F97316" stroke-width="4"/>
+  <!-- Top terminal prompt chevron -->
+  <path d="M36 44L52 58L36 72" fill="none" stroke="#FB923C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Command bar -->
+  <line x1="60" y1="72" x2="86" y2="72" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>
+  <!-- Autonomy / verification check arc -->
+  <path d="M38 92H72" fill="none" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
+  <path d="M80 92L86 98L96 84" fill="none" stroke="#4ADE80" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle 12-dot orbit indicator (top right corner) -->
+  <circle cx="92" cy="36" r="4" fill="#F97316"/>
+  <circle cx="80" cy="36" r="3" fill="#38BDF8" opacity="0.9"/>
+  <circle cx="69" cy="36" r="2.5" fill="#4ADE80" opacity="0.85"/>
+</svg>

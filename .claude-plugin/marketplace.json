@@ -1,0 +1,23 @@
+{
+  "name": "boris-claude-skills-marketplace",
+  "owner": {
+    "name": "JAICHANGPARK"
+  },
+  "metadata": {
+    "description": "Unofficial community marketplace for boris-claude-skills (Claude Code & Antigravity workflow suite inspired by @bcherny).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "boris-claude-skills",
+      "source": "./",
+      "description": "All 12 principles from Boris Cherny's (@bcherny) Claude Code workflow packaged as reusable skills, subagents, audit command, rules, and templates.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "author": {
+        "name": "JAICHANGPARK",
+        "url": "https://github.com/JAICHANGPARK"
+      }
+    }
+  ]
+}

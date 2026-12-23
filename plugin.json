@@ -1,0 +1,18 @@
+{
+  "name": "boris-claude-skills",
+  "displayName": "Boris Workflow Skills",
+  "version": "1.0.0",
+  "description": "Unofficial workflow plugin implementing all 12 principles from Boris Cherny's (@bcherny) Claude Code playbook: E2E verification, weekly routines, threat-model docs, PR stewarding, optimization loops, and ambitious delegation.",
+  "author": {
+    "name": "JAICHANGPARK",
+    "url": "https://github.com/JAICHANGPARK"
+  },
+  "homepage": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "repository": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit this repository against all 12 Boris Cherny workflow principles",
+    "Set up nested E2E verify skills and docs/PRODUCT.md, DESIGN.md, SECURITY.md",
+    "Design weekly maintenance routines and an E2E metric-driven optimization loop"
+  ]
+}
