@@ -2,7 +2,7 @@
   "name": "boris-claude-skills",
   "displayName": "Boris Workflow Skills",
   "version": "1.0.0",
-  "description": "Unofficial workflow plugin implementing all 12 principles from Boris Cherny's (@bcherny) Claude Code playbook: E2E verification, weekly routines, threat-model docs, PR stewarding, optimization loops, and ambitious delegation.",
+  "description": "Unofficial workflow plugin for Claude Code, Google Antigravity, and OpenAI Codex implementing all 12 principles from Boris Cherny's (@bcherny) Claude Code playbook.",
   "author": {
     "name": "JAICHANGPARK",
     "url": "https://github.com/JAICHANGPARK"

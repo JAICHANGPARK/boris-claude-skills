@@ -1,0 +1,40 @@
+{
+  "name": "boris-claude-skills",
+  "version": "1.0.0",
+  "description": "Unofficial workflow plugin implementing all 12 principles from Boris Cherny's (@bcherny) Claude Code playbook: E2E verification, weekly routines, threat-model docs, PR stewarding, optimization loops, and ambitious delegation.",
+  "author": {
+    "name": "JAICHANGPARK",
+    "url": "https://github.com/JAICHANGPARK"
+  },
+  "homepage": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "repository": "https://github.com/JAICHANGPARK/boris-claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "codex-plugin",
+    "claude-code",
+    "antigravity",
+    "skills",
+    "workflow",
+    "boris-cherny"
+  ],
+  "skills": "./skills/",
+  "onboardingSkill": "./skills/boris-audit/SKILL.md",
+  "interface": {
+    "displayName": "Boris Workflow Skills",
+    "shortDescription": "All 12 principles from Boris Cherny's (@bcherny) agentic workflow.",
+    "longDescription": "Unofficial community plugin implementing all 12 principles from Boris Cherny's Dec 23, 2026 Claude Code workflow thread across Claude Code, Google Antigravity, and OpenAI Codex.",
+    "developerName": "JAICHANGPARK",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://github.com/JAICHANGPARK/boris-claude-skills",
+    "defaultPrompt": [
+      "Audit this repository against all 12 Boris Cherny workflow principles",
+      "Set up nested E2E verify skills and docs/PRODUCT.md, DESIGN.md, SECURITY.md",
+      "Design weekly maintenance routines and an E2E metric-driven optimization loop"
+    ],
+    "brandColor": "#F97316",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

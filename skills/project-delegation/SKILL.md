@@ -64,3 +64,4 @@ Stop juggling multiple local checkouts across terminal tabs just to keep the age
 
 - **Claude Code:** Create a new project in the **Code** tab of the Claude Desktop app for each major workstream, or trigger quick tasks with **Tag** in Slack.
 - **Antigravity:** Run separate conversations or subagents/swarms scoped to independent modules so you stay out of manual tab-switching.
+- **OpenAI Codex:** Use `codex agents`, Codex Desktop threads, or `--worktree` for isolated parallel workstreams instead of juggling manual local checkouts.

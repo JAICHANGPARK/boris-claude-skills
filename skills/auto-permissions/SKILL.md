@@ -62,7 +62,8 @@ Adapt strictly to the project's actual toolchain:
 }
 ```
 
-## Antigravity / Multi-Platform Note
+## Multi-Platform Note
 
 - On **Claude Code**, Auto Mode + `/permissions` directly implements this learning loop.
+- On **OpenAI Codex**, use `codex --approve-for-me` (automatic review within the `workspace-write` sandbox) and configure scoped policies in `.codex/config.toml`.
 - On **Antigravity**, apply the same least-privilege command split and explicit script naming so workspace policy and auto-approval rules stay clean and predictable.

@@ -51,3 +51,9 @@ Deliver a concise **Cloud Readiness Report**:
 3. **Unattended Cloud Checklist:** Actionable items ordered from highest impact to lowest (e.g., add `.devcontainer/devcontainer.json` or setup script, document `.env.example`, remove hardcoded paths, add non-interactive `verify` command).
 4. **Local-Only Exceptions (if any):** Explicitly list any tasks in this repo that genuinely belong in a local session.
 5. **Offer to implement:** Offer to create/update the missing setup script, `.env.example`, or `.devcontainer/` config after the user confirms.
+
+## Multi-Platform Cloud Execution
+
+- **Claude Code:** Run long tasks in Claude Cloud sessions so your laptop doesn't need to stay awake.
+- **OpenAI Codex:** Launch unattended remote tasks with **Codex Cloud** (`codex --cloud --env <ENV_ID>`).
+- **Antigravity:** Use headless/CI containers and deterministic setup scripts so workspace tasks run identically in cloud environments.

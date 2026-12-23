@@ -4,11 +4,12 @@
 
 # boris-claude-skills
 
-**Boris Cherny(`@bcherny`)의 Claude Code 사용법 12가지 원칙을 모두 구현한 Claude Code & Google Antigravity 겸용 플러그인 · 스킬 모음.**
+**Boris Cherny(`@bcherny`)의 Claude Code 사용법 12가지 원칙을 모두 구현한 Claude Code · Google Antigravity · OpenAI Codex 3사 겸용 플러그인 · 스킬 모음.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-orange.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-4285F4.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
+[![OpenAI Codex Plugin](https://img.shields.io/badge/OpenAI%20Codex-Plugin-10A37F.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Unofficial Community Project](https://img.shields.io/badge/Status-Unofficial-lightgrey.svg)](#-출처-및-면책-조항)
 
 [English](README.md) · **한국어** · [简体中文](README.zh.md) · [日本語](README.ja.md)
@@ -17,7 +18,7 @@
 
 ---
 
-> **비공식 커뮤니티 플러그인:** 이 저장소는 Anthropic, Google 또는 Boris Cherny와 공식적으로 제휴·승인·관리되지 않는 오픈소스 커뮤니티 구현체입니다. 2026년 12월 23일 공개된 Boris Cherny(`@bcherny`)의 Claude Code 사용법 스레드에서 영감을 받아 제작했습니다.
+> **비공식 커뮤니티 플러그인:** 이 저장소는 Anthropic, Google, OpenAI 또는 Boris Cherny와 공식적으로 제휴·승인·관리되지 않는 오픈소스 커뮤니티 구현체입니다. 2026년 12월 23일 공개된 Boris Cherny(`@bcherny`)의 Claude Code 사용법 스레드에서 영감을 받아 제작했습니다.
 
 ---
 
@@ -25,10 +26,10 @@
 
 많은 개발자가 여전히 1년 전 방식으로 에이전트를 사용합니다. 여러 터미널 탭에 체크아웃을 띄워두고 탭을 전환하고, 단계별 체크리스트로 세세하게 지시하고, 명령어 승인마다 *"예, 예, 예"*를 누르고, end-to-end 검증을 건너뜁니다.
 
-`boris-claude-skills`는 **Boris Cherny의 12가지 원칙 전부를 누락 없이** **스킬(Skills)**, **서브에이전트(Agents)**, **진단 커맨드(Command)**, **상시 규칙(Rules)**, **즉시 사용 가능한 템플릿(Templates)**으로 패키징했습니다. **Claude Code**와 **Google Antigravity** 양쪽에서 동일하게 사용할 수 있습니다.
+`boris-claude-skills`는 **Boris Cherny의 12가지 원칙 전부를 누락 없이** **스킬(Skills)**, **서브에이전트(Agents)**, **상시 규칙(Rules)**, **즉시 사용 가능한 템플릿(Templates)**으로 패키징했습니다. **Claude Code**, **Google Antigravity**, **OpenAI Codex** 세 플랫폼에서 동일하게 사용할 수 있습니다.
 
 - **12/12 원칙 완전 커버:** Projects/Tag 위임, 클라우드 실행, Auto mode, 중첩 `verify` 스킬, 7가지 주간 Routines, 고수준 프롬프팅, MCP 컨텍스트, 원칙/위협 모델 문서, 자동 코드 리뷰·PR stewarding, 최적화 루프, 설명용 아티팩트/영상, 도전적 스코프 및 재시도 로그까지 모두 포함.
-- **듀얼 플랫폼 네이티브:** `.claude-plugin/`(Claude Code 플러그인 + 마켓플레이스)과 루트 `plugin.json` + `rules/AGENTS.md`(Antigravity 네이티브 플러그인)를 모두 지원하며, `skills/`, `agents/`, `templates/`를 100% 공유합니다.
+- **트리플 플랫폼 네이티브:** `.claude-plugin/`(Claude Code 플러그인 + 마켓플레이스), 루트 `plugin.json` + `rules/AGENTS.md`(Antigravity 네이티브 플러그인), `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json`(OpenAI Codex 플러그인 + 마켓플레이스)를 모두 지원하며, 13개의 `skills/`, 2개의 `agents/`, `templates/`를 100% 공유합니다.
 - **다국어 지원:** 모든 스킬은 사용자의 언어(한국어, 영어, 중국어, 일본어 등)로 응답하며, 문서는 4개 국어로 제공됩니다.
 
 ---
@@ -70,7 +71,22 @@ agy plugin enable boris-claude-skills
 agy plugin disable boris-claude-skills
 ```
 
-### 3. 범용 Skills CLI (`npx skills`)
+### 3. OpenAI Codex (플러그인 & 스킬)
+
+```bash
+# 방법 A: Codex Plugin Marketplace CLI로 설치 (추천)
+codex plugin marketplace add JAICHANGPARK/boris-claude-skills --ref main
+codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+
+# 방법 B: 독립 스킬만 복사해서 설치 (전역 또는 단일 레포)
+git clone https://github.com/JAICHANGPARK/boris-claude-skills.git
+cp -R boris-claude-skills/skills/* ~/.agents/skills/
+# (특정 레포에만 적용하려면 ./.agents/skills/ 로 복사)
+```
+
+Codex에서는 `$` 접두사로 각 스킬을 바로 호출하거나(`$boris-audit`, `$verify`, `$routines`, `$principles-docs`, `$code-review-steward`, `$optimize-loop`), Codex Desktop의 Plugins Directory에서 설치·관리할 수 있습니다.
+
+### 4. 범용 Skills CLI (`npx skills`)
 
 호환되는 에이전트 도구에 `skills/`만 독립적으로 추가하려면:
 
@@ -82,6 +98,7 @@ npx skills add JAICHANGPARK/boris-claude-skills
 
 - **Claude Code:** `/plugin update boris-claude-skills`
 - **Antigravity (Git 클론):** `git -C ~/.gemini/config/plugins/boris-claude-skills pull` (또는 `.agents/plugins/boris-claude-skills` 경로에서 `git pull`)
+- **OpenAI Codex:** `codex plugin marketplace upgrade boris-claude-skills-marketplace`
 
 ---
 
@@ -102,8 +119,8 @@ npx skills add JAICHANGPARK/boris-claude-skills
 | **11** | **설명용 영상과 아티팩트 자주 요청하기** | [`explain-artifact`](skills/explain-artifact/SKILL.md) | 단일 파일 인터랙티브 HTML 탐색기 & 영상 스토리보드 |
 | **12** | **너무 어렵다고 생각하는 일 시키기** | [`ambitious-scope`](skills/ambitious-scope/SKILL.md) | 스코프 확장 사다리 & `docs/FRONTIER-RETRY-LOG.md` 패턴 |
 
-**기본 포함 커맨드 & 상시 규칙:**
-- **커맨드:** [`commands/boris-audit.md`](commands/boris-audit.md) — 현재 저장소를 12가지 원칙으로 감사(`✅ Ready` / `⚠️ Partial` / `❌ Missing`)하고 우선순위 Top 3 액션을 제시합니다.
+**기본 포함 진단 스킬 & 상시 규칙:**
+- **진단 스킬 (3사 공통):** [`skills/boris-audit/SKILL.md`](skills/boris-audit/SKILL.md) — 현재 저장소를 12가지 원칙으로 감사(`✅ Ready` / `⚠️ Partial` / `❌ Missing`)하고 우선순위 Top 3 액션을 제시합니다. Claude Code에서는 `/boris-claude-skills:boris-audit`, Codex에서는 `$boris-audit`, Antigravity에서는 자연어로 호출합니다.
 - **상시 규칙 (Antigravity):** [`rules/AGENTS.md`](rules/AGENTS.md) — 원칙 문서 우선 참조, E2E 검증, 근본 원인 수정, MCP 컨텍스트 질문, 측정 기반 최적화 습관을 기본 적용합니다.
 
 ---
@@ -117,7 +134,12 @@ npx skills add JAICHANGPARK/boris-claude-skills
 /boris-claude-skills:boris-audit
 ```
 
-**Antigravity (또는 두 환경 공통 자연어 요청):**
+**OpenAI Codex:**
+```text
+$boris-audit
+```
+
+**Antigravity (또는 모든 환경 공통 자연어 요청):**
 ```text
 이 저장소를 Boris Cherny의 12가지 워크플로우 원칙 기준으로 진단해줘.
 ```
@@ -185,16 +207,20 @@ boris-claude-skills/
 ├── .claude-plugin/
 │   ├── plugin.json                          # Claude Code 플러그인 매니페스트
 │   └── marketplace.json                     # Claude Code 마켓플레이스 카탈로그
+├── .codex-plugin/
+│   └── plugin.json                          # OpenAI Codex 플러그인 오버레이 매니페스트
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json                 # OpenAI Codex 마켓플레이스 카탈로그
 ├── assets/
 │   └── logo.svg                             # 플러그인 아이콘 (라이트/다크 겸용)
 ├── rules/
 │   └── AGENTS.md                            # Antigravity 상시 운영 규칙
-├── commands/
-│   └── boris-audit.md                       # 12원칙 저장소 진단 커맨드
 ├── agents/
 │   ├── pr-steward.md                        # 자율 PR steward 서브에이전트 (#9)
 │   └── routine-runner.md                    # 유지보수 & 최적화 실행 서브에이전트 (#5, #10)
 ├── skills/
+│   ├── boris-audit/SKILL.md                 # 12원칙 저장소 진단 & 온보딩 스킬
 │   ├── project-delegation/SKILL.md          # #1  95% Projects, 5% Tag
 │   ├── cloud-readiness/SKILL.md             # #2  클라우드 실행 준비
 │   ├── auto-permissions/SKILL.md            # #3  Auto mode & /permissions
@@ -225,22 +251,29 @@ boris-claude-skills/
 
 ## 로컬 검증
 
-수정 후 아래 명령어로 두 플랫폼의 매니페스트를 검증할 수 있습니다.
+수정 후 아래 명령어로 세 플랫폼의 매니페스트를 모두 검증할 수 있습니다.
 
 ```bash
 # JSON 문법 검증
-jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
+jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json .agents/plugins/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
 
 # Claude Code 플러그인 & 마켓플레이스 검증
 claude plugin validate .
 claude plugin validate .claude-plugin/plugin.json
 claude plugin validate .claude-plugin/marketplace.json
 
-# Antigravity 네이티브 플러그인 검증
-agy plugin validate .
+# Antigravity 네이티브 플러그인 검증 (strict — 경고/에러 0건)
+agy plugin validate . --strict
+
+# OpenAI Codex 검증 (격리된 임시 CODEX_HOME 사용)
+TMP_CODEX_HOME=$(mktemp -d)
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin marketplace add "$(pwd)"
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin list
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+rm -rf "$TMP_CODEX_HOME"
 ```
 
-> **참고:** 두 검증기 모두 종료 코드 `0`으로 통과하며, 듀얼 플랫폼 구조상 예상 가능한 경고 1건씩을 표시합니다. `claude plugin validate`는 플러그인 이름에 `claude`가 포함되어 있음을 안내하고, `agy plugin validate`는 `commands/`가 Antigravity 네이티브 플러그인에서 무시됨을 안내합니다(`commands/boris-audit.md`는 Claude Code용이며, Antigravity에서는 자연어나 기본 추천 프롬프트로 진단을 실행합니다).
+> **참고:** `agy plugin validate . --strict`는 **경고 0건 / 에러 0건**으로 통과하며, Codex도 격리된 `CODEX_HOME`에서 정상 설치됩니다. `claude plugin validate`는 플러그인 이름에 `claude`가 포함된 것에 대한 예상 가능한 경고 1건만 표시하고 종료 코드 `0`으로 통과합니다.
 
 ---
 
@@ -255,7 +288,7 @@ agy plugin validate .
 
 - **원문 스레드:** Boris Cherny(`@bcherny`), 2026년 12월 23일 — [x.com/bcherny/status/2135821781680509089](https://x.com/bcherny/status/2135821781680509089)
 - **자동 코드 리뷰 & Stewarding 참고 글:** [t.co/qozYphSZ5k](https://t.co/qozYphSZ5k)
-- 본 프로젝트는 학습 및 생산성 향상을 위한 **비공식 커뮤니티 플러그인**이며, Anthropic, Google, Boris Cherny와 공식적인 관련이 없습니다.
+- 본 프로젝트는 학습 및 생산성 향상을 위한 **비공식 커뮤니티 플러그인**이며, Anthropic, Google, OpenAI, Boris Cherny와 공식적인 관련이 없습니다.
 
 ## 기여하기
 

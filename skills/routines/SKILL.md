@@ -36,5 +36,6 @@ Consult [references/routine-catalog.md](./references/routine-catalog.md) for ful
    - Never delete public APIs or risky runtime code without clear proof of zero references + tests passing.
 5. **Deliver copy-paste triggers** for:
    - **Claude Code / Slack Tag:** Natural one-to-two sentence Routine instructions ready to schedule.
+   - **OpenAI Codex:** Ready to trigger with `$routines` or schedule via Codex Automations.
    - **Antigravity:** Equivalent prompt ready for `/schedule` or the `routine-runner` subagent.
 6. **Offer immediate first run:** Ask if the user wants to run one of the routines right now via `routine-runner` to establish a clean baseline.

@@ -48,6 +48,6 @@ Before recommending approval, verify ALL gates:
 - [ ] Diff is minimal, clean, and has appropriate test coverage for new behavior.
 
 **CI vs. In-Session:**
-- Boris personally runs **all code reviews in CI**; others prefer running `/code-review` inside the coding session. Both work—support whichever fits the team.
+- Boris personally runs **all code reviews in CI**; others prefer running `/code-review` (Claude Code) or `codex review` (OpenAI Codex) inside the coding session. All approaches work—support whichever fits the team.
 - Use `templates/ci/claude-code-review.yml` (`${CLAUDE_PLUGIN_ROOT}/templates/ci/claude-code-review.yml` in Claude Code, or `../../templates/ci/claude-code-review.yml` relative to this skill in Antigravity) as a starter GitHub Actions workflow.
 - Reference write-up on Anthropic's automated review & stewarding approach: `https://t.co/qozYphSZ5k`

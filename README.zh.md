@@ -4,11 +4,12 @@
 
 # boris-claude-skills
 
-**同时支持 Claude Code 与 Google Antigravity 的插件与技能套件，完整实现 Boris Cherny（`@bcherny`）Claude Code 工作流的全部 12 条原则。**
+**同时支持 Claude Code、Google Antigravity 与 OpenAI Codex 的插件与技能套件，完整实现 Boris Cherny（`@bcherny`）Claude Code 工作流的全部 12 条原则。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-orange.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-4285F4.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
+[![OpenAI Codex Plugin](https://img.shields.io/badge/OpenAI%20Codex-Plugin-10A37F.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Unofficial Community Project](https://img.shields.io/badge/Status-Unofficial-lightgrey.svg)](#-来源与免责声明)
 
 [English](README.md) · [한국어](README.ko.md) · **简体中文** · [日本語](README.ja.md)
@@ -17,7 +18,7 @@
 
 ---
 
-> **非官方社区插件：** 本仓库与 Anthropic、Google 或 Boris Cherny 没有任何官方关联、背书或维护关系。它是一个开源社区实现，灵感来自 Boris Cherny（`@bcherny`）于 2026 年 12 月 23 日发布的 Claude Code 使用方法长推。
+> **非官方社区插件：** 本仓库与 Anthropic、Google、OpenAI 或 Boris Cherny 没有任何官方关联、背书或维护关系。它是一个开源社区实现，灵感来自 Boris Cherny（`@bcherny`）于 2026 年 12 月 23 日发布的 Claude Code 使用方法长推。
 
 ---
 
@@ -25,10 +26,10 @@
 
 许多开发者仍像一年前那样使用前沿编程智能体：在多个终端标签页间切换不同检出、用繁琐的步骤清单进行微管理、在每次命令确认时不停点击 *"是、是、是"*，并且跳过端到端（E2E）验证。
 
-`boris-claude-skills` 将 **Boris Cherny 的全部 12 条原则（零遗漏）** 封装为即装即用的 **Skills（技能）**、**Subagents（子智能体）**、**审计命令（Command）**、**常驻规则（Rules）** 和 **开箱即用模板（Templates）**，同时原生支持 **Claude Code** 和 **Google Antigravity**。
+`boris-claude-skills` 将 **Boris Cherny 的全部 12 条原则（零遗漏）** 封装为即装即用的 **Skills（技能）**、**Subagents（子智能体）**、**常驻规则（Rules）** 和 **开箱即用模板（Templates）**，同时原生支持 **Claude Code**、**Google Antigravity** 和 **OpenAI Codex**。
 
 - **12/12 原则全覆盖：** 从 Projects/Tag 分工与云端执行，到嵌套 `verify` 技能、全部 7 项每周 Routines、威胁模型文档、PR Stewarding、指标驱动优化循环、讲解型产物/视频以及 Frontier Retry Log。
-- **双平台原生兼容：** 同时提供 `.claude-plugin/`（Claude Code 插件与市场目录）与根目录 `plugin.json` + `rules/AGENTS.md`（Antigravity 原生插件），100% 共享 `skills/`、`agents/` 和 `templates/`。
+- **三平台原生兼容：** 同时提供 `.claude-plugin/`（Claude Code 插件与市场目录）、根目录 `plugin.json` + `rules/AGENTS.md`（Antigravity 原生插件）以及 `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json`（OpenAI Codex 插件与市场目录），100% 共享全部 13 个 `skills/`、2 个 `agents/` 和 `templates/`。
 - **多语言友好：** 所有技能默认使用用户的提问语言回复，并提供英文、韩文、简体中文和日文 4 份完整文档。
 
 ---
@@ -70,7 +71,22 @@ agy plugin enable boris-claude-skills
 agy plugin disable boris-claude-skills
 ```
 
-### 3. 通用 Skills CLI（`npx skills`）
+### 3. OpenAI Codex（插件与技能）
+
+```bash
+# 方式 A：通过 Codex Plugin Marketplace CLI 安装（推荐）
+codex plugin marketplace add JAICHANGPARK/boris-claude-skills --ref main
+codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+
+# 方式 B：单独复制技能供 Codex 使用（全局或仓库级）
+git clone https://github.com/JAICHANGPARK/boris-claude-skills.git
+cp -R boris-claude-skills/skills/* ~/.agents/skills/
+# （若仅用于单个仓库，请复制到 ./.agents/skills/）
+```
+
+在 Codex 中使用 `$` 前缀调用技能（例如 `$boris-audit`、`$verify`、`$routines`、`$principles-docs`、`$code-review-steward`、`$optimize-loop`），或在 Codex Desktop 的 Plugins Directory 中浏览安装。
+
+### 4. 通用 Skills CLI（`npx skills`）
 
 如果只想在其他兼容工具中单独添加 `skills/`：
 
@@ -82,6 +98,7 @@ npx skills add JAICHANGPARK/boris-claude-skills
 
 - **Claude Code：** `/plugin update boris-claude-skills`
 - **Antigravity（Git 克隆）：** `git -C ~/.gemini/config/plugins/boris-claude-skills pull`（或在 `.agents/plugins/boris-claude-skills` 目录执行 `git pull`）
+- **OpenAI Codex：** `codex plugin marketplace upgrade boris-claude-skills-marketplace`
 
 ---
 
@@ -102,8 +119,8 @@ npx skills add JAICHANGPARK/boris-claude-skills
 | **11** | **常要讲解视频与交互式产物** | [`explain-artifact`](skills/explain-artifact/SKILL.md) | 单文件交互式 HTML 架构浏览器与视频分镜脚本 |
 | **12** | **大胆布置你以为“太难”的任务** | [`ambitious-scope`](skills/ambitious-scope/SKILL.md) | 范围升级阶梯与 `docs/FRONTIER-RETRY-LOG.md` 模式 |
 
-**内置命令与常驻规则：**
-- **命令：** [`commands/boris-audit.md`](commands/boris-audit.md) — 按 12 条原则评估当前仓库成熟度（`✅ Ready` / `⚠️ Partial` / `❌ Missing`），并给出最值得先做的 3 件事。
+**内置审计技能与常驻规则：**
+- **审计技能（三平台通用）：** [`skills/boris-audit/SKILL.md`](skills/boris-audit/SKILL.md) — 按 12 条原则评估当前仓库成熟度（`✅ Ready` / `⚠️ Partial` / `❌ Missing`），并给出最值得先做的 3 件事。可在 Claude Code 用 `/boris-claude-skills:boris-audit`、在 Codex 用 `$boris-audit`、在 Antigravity 直接用自然语言调用。
 - **常驻规则（Antigravity）：** [`rules/AGENTS.md`](rules/AGENTS.md) — 固化优先阅读原则文档、端到端验证、根因修复、MCP 上下文排查与量化优化等工作习惯。
 
 ---
@@ -115,6 +132,11 @@ npx skills add JAICHANGPARK/boris-claude-skills
 **Claude Code：**
 ```text
 /boris-claude-skills:boris-audit
+```
+
+**OpenAI Codex：**
+```text
+$boris-audit
 ```
 
 **Antigravity（或通用自然语言）：**
@@ -184,16 +206,20 @@ boris-claude-skills/
 ├── .claude-plugin/
 │   ├── plugin.json                          # Claude Code 插件清单
 │   └── marketplace.json                     # Claude Code 插件市场目录
+├── .codex-plugin/
+│   └── plugin.json                          # OpenAI Codex 插件覆盖清单
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json                 # OpenAI Codex 插件市场目录
 ├── assets/
 │   └── logo.svg                             # 插件图标（兼容亮色/暗色主题）
 ├── rules/
 │   └── AGENTS.md                            # Antigravity 常驻操作规则
-├── commands/
-│   └── boris-audit.md                       # 12 原则仓库审计命令
 ├── agents/
 │   ├── pr-steward.md                        # 自动 PR steward 子智能体 (#9)
 │   └── routine-runner.md                    # 维护与优化执行子智能体 (#5, #10)
 ├── skills/
+│   ├── boris-audit/SKILL.md                 # 12 原则仓库审计与入门技能
 │   ├── project-delegation/SKILL.md          # #1  95% Projects, 5% Tag
 │   ├── cloud-readiness/SKILL.md             # #2  云端运行就绪审计
 │   ├── auto-permissions/SKILL.md            # #3  Auto mode & /permissions
@@ -224,22 +250,29 @@ boris-claude-skills/
 
 ## 本地校验
 
-修改后可使用以下命令校验双平台配置：
+修改后可使用以下命令校验三平台配置：
 
 ```bash
 # JSON 语法校验
-jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
+jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json .agents/plugins/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
 
 # Claude Code 插件与市场校验
 claude plugin validate .
 claude plugin validate .claude-plugin/plugin.json
 claude plugin validate .claude-plugin/marketplace.json
 
-# Antigravity 原生插件校验
-agy plugin validate .
+# Antigravity 原生插件校验（strict — 零警告零错误）
+agy plugin validate . --strict
+
+# OpenAI Codex 校验（使用隔离的临时 CODEX_HOME）
+TMP_CODEX_HOME=$(mktemp -d)
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin marketplace add "$(pwd)"
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin list
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+rm -rf "$TMP_CODEX_HOME"
 ```
 
-> **说明：** 两个校验器均以退出码 `0` 通过，并各自给出 1 条双平台结构下的预期警告：`claude plugin validate` 提示插件名包含 `claude`；`agy plugin validate` 提示 Antigravity 原生插件不会加载 `commands/`（`commands/boris-audit.md` 供 Claude Code 使用；在 Antigravity 中直接用自然语言或推荐提示词即可发起审计）。
+> **说明：** `agy plugin validate . --strict` 以 **0 警告 / 0 错误**通过，Codex 也能在隔离的 `CODEX_HOME` 中正常安装；`claude plugin validate` 以退出码 `0` 通过，仅提示 1 条预期警告（插件名中包含 `claude`）。
 
 ---
 
@@ -254,7 +287,7 @@ agy plugin validate .
 
 - **原帖来源：** Boris Cherny（`@bcherny`），2026 年 12 月 23 日 — [x.com/bcherny/status/2135821781680509089](https://x.com/bcherny/status/2135821781680509089)
 - **自动代码审查与 Stewarding 参考文章：** [t.co/qozYphSZ5k](https://t.co/qozYphSZ5k)
-- 本项目为用于学习与效率提升的**非官方社区插件**，与 Anthropic、Google 或 Boris Cherny 无任何官方关系。
+- 本项目为用于学习与效率提升的**非官方社区插件**，与 Anthropic、Google、OpenAI 或 Boris Cherny 无任何官方关系。
 
 ## 参与贡献
 

@@ -4,11 +4,12 @@
 
 # boris-claude-skills
 
-**Dual-platform plugin & skills suite for Claude Code and Google Antigravity implementing all 12 principles from Boris Cherny's (`@bcherny`) Claude Code workflow.**
+**Triple-platform plugin & skills suite for Claude Code, Google Antigravity, and OpenAI Codex implementing all 12 principles from Boris Cherny's (`@bcherny`) Claude Code workflow.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-orange.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-4285F4.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
+[![OpenAI Codex Plugin](https://img.shields.io/badge/OpenAI%20Codex-Plugin-10A37F.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Unofficial Community Project](https://img.shields.io/badge/Status-Unofficial-lightgrey.svg)](#-attribution--disclaimer)
 
 **English** · [한국어](README.ko.md) · [简体中文](README.zh.md) · [日本語](README.ja.md)
@@ -17,7 +18,7 @@
 
 ---
 
-> **Unofficial Community Plugin:** This repository is **not** affiliated with, endorsed by, or maintained by Anthropic, Google, or Boris Cherny. It is an open-source community implementation inspired by Boris Cherny's (`@bcherny`) December 23, 2026 thread on how he uses Claude Code.
+> **Unofficial Community Plugin:** This repository is **not** affiliated with, endorsed by, or maintained by Anthropic, Google, OpenAI, or Boris Cherny. It is an open-source community implementation inspired by Boris Cherny's (`@bcherny`) December 23, 2026 thread on how he uses Claude Code.
 
 ---
 
@@ -25,10 +26,10 @@
 
 Most developers still prompt frontier coding agents the way they did a year ago—one terminal tab per checkout, micromanaging step-by-step checklists, clicking *"yes, yes, yes"* on every command, and skipping end-to-end verification.
 
-`boris-claude-skills` turns **every single one of Boris Cherny's 12 principles** into ready-to-use **skills**, **subagents**, **audit commands**, **always-on operating rules**, and **drop-in templates** that work seamlessly in both **Claude Code** and **Google Antigravity**.
+`boris-claude-skills` turns **every single one of Boris Cherny's 12 principles** into ready-to-use **skills**, **subagents**, **always-on operating rules**, and **drop-in templates** that work seamlessly in **Claude Code**, **Google Antigravity**, and **OpenAI Codex**.
 
 - **12/12 Principle Coverage:** Zero omitted techniques—from Projects/Tag delegation and cloud execution to nested `verify` skills, all 7 weekly Routines, threat-model docs, PR stewarding, metric-driven optimization loops, explainer artifacts, and the Frontier Retry Log.
-- **Dual-Platform Native:** Ships both `.claude-plugin/` (Claude Code plugin + marketplace) and root `plugin.json` + `rules/AGENTS.md` (Antigravity native plugin) sharing the exact same `skills/`, `agents/`, and `templates/`.
+- **Triple-Platform Native:** Ships `.claude-plugin/` (Claude Code plugin + marketplace), root `plugin.json` + `rules/AGENTS.md` (Antigravity native plugin), and `.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json` (OpenAI Codex plugin + marketplace) sharing the exact same 13 `skills/`, 2 `agents/`, and `templates/`.
 - **Multilingual by Design:** All skills respond in the user's language, with full documentation in English, Korean, Simplified Chinese, and Japanese.
 
 ---
@@ -70,7 +71,22 @@ agy plugin enable boris-claude-skills
 agy plugin disable boris-claude-skills
 ```
 
-### 3. Universal Skills CLI (`npx skills`)
+### 3. OpenAI Codex (Plugin & Skills)
+
+```bash
+# Option A: Install via Codex Plugin Marketplace CLI (recommended)
+codex plugin marketplace add JAICHANGPARK/boris-claude-skills --ref main
+codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+
+# Option B: Install standalone skills for Codex (user-wide or repo-scoped)
+git clone https://github.com/JAICHANGPARK/boris-claude-skills.git
+cp -R boris-claude-skills/skills/* ~/.agents/skills/
+# (or copy into ./.agents/skills/ for a single repository)
+```
+
+In Codex, invoke any skill with `$` (for example `$boris-audit`, `$verify`, `$routines`, `$principles-docs`, `$code-review-steward`, `$optimize-loop`), or browse and install from the Codex Desktop Plugins Directory.
+
+### 4. Universal Skills CLI (`npx skills`)
 
 If you only want the standalone `skills/` across compatible agent tools:
 
@@ -82,6 +98,7 @@ npx skills add JAICHANGPARK/boris-claude-skills
 
 - **Claude Code:** `/plugin update boris-claude-skills`
 - **Antigravity (Git clone):** `git -C ~/.gemini/config/plugins/boris-claude-skills pull` (or inside `.agents/plugins/boris-claude-skills`)
+- **OpenAI Codex:** `codex plugin marketplace upgrade boris-claude-skills-marketplace`
 
 ---
 
@@ -102,8 +119,8 @@ npx skills add JAICHANGPARK/boris-claude-skills
 | **11** | **Ask for Explainer Videos & Artifacts Often** | [`explain-artifact`](skills/explain-artifact/SKILL.md) | Interactive single-file HTML explorer & video storyboard |
 | **12** | **Ask for Things You Think Are Too Hard** | [`ambitious-scope`](skills/ambitious-scope/SKILL.md) | Scope-escalation ladder & `docs/FRONTIER-RETRY-LOG.md` pattern |
 
-**Included Command & Always-On Rules:**
-- **Command:** [`commands/boris-audit.md`](commands/boris-audit.md) — Scores any repository against all 12 principles (`✅ Ready` / `⚠️ Partial` / `❌ Missing`) and highlights the top 3 immediate actions.
+**Included Audit Skill & Always-On Rules:**
+- **Audit Skill (all 3 platforms):** [`skills/boris-audit/SKILL.md`](skills/boris-audit/SKILL.md) — Scores any repository against all 12 principles (`✅ Ready` / `⚠️ Partial` / `❌ Missing`) and highlights the top 3 immediate actions. Invoke as `/boris-claude-skills:boris-audit` (Claude Code), `$boris-audit` (Codex), or natural language (Antigravity).
 - **Operating Rules (Antigravity):** [`rules/AGENTS.md`](rules/AGENTS.md) — Concise always-on habits enforcing principle docs, E2E verification, root-cause fixes, MCP context checks, and measured optimizations.
 
 ---
@@ -117,7 +134,12 @@ In **Claude Code**:
 /boris-claude-skills:boris-audit
 ```
 
-In **Antigravity** (or natural language in either tool):
+In **OpenAI Codex**:
+```text
+$boris-audit
+```
+
+In **Antigravity** (or natural language in any tool):
 ```text
 Audit this repository against all 12 Boris Cherny workflow principles.
 ```
@@ -185,16 +207,20 @@ boris-claude-skills/
 ├── .claude-plugin/
 │   ├── plugin.json                          # Claude Code plugin manifest
 │   └── marketplace.json                     # Claude Code marketplace catalog
+├── .codex-plugin/
+│   └── plugin.json                          # OpenAI Codex plugin overlay manifest
+├── .agents/
+│   └── plugins/
+│       └── marketplace.json                 # OpenAI Codex marketplace catalog
 ├── assets/
 │   └── logo.svg                             # Plugin icon (light/dark friendly)
 ├── rules/
 │   └── AGENTS.md                            # Antigravity always-on operating rules
-├── commands/
-│   └── boris-audit.md                       # 12-principle repository audit command
 ├── agents/
 │   ├── pr-steward.md                        # Autonomous PR steward subagent (#9)
 │   └── routine-runner.md                    # Maintenance & optimization runner (#5, #10)
 ├── skills/
+│   ├── boris-audit/SKILL.md                 # 12-principle repository audit & onboarding
 │   ├── project-delegation/SKILL.md          # #1  95% Projects, 5% Tag
 │   ├── cloud-readiness/SKILL.md             # #2  Run Everything in the Cloud
 │   ├── auto-permissions/SKILL.md            # #3  Auto Mode & /permissions
@@ -225,22 +251,29 @@ boris-claude-skills/
 
 ## Local Validation
 
-Validate both plugin manifests locally after editing:
+Validate all three plugin manifests locally after editing:
 
 ```bash
 # JSON syntax check
-jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
+jq . plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .codex-plugin/plugin.json .agents/plugins/marketplace.json templates/mcp/mcp-stack.example.json > /dev/null
 
 # Claude Code plugin & marketplace validation
 claude plugin validate .
 claude plugin validate .claude-plugin/plugin.json
 claude plugin validate .claude-plugin/marketplace.json
 
-# Antigravity native plugin validation
-agy plugin validate .
+# Antigravity native plugin validation (strict — zero warnings/errors)
+agy plugin validate . --strict
+
+# OpenAI Codex validation in an isolated temp CODEX_HOME
+TMP_CODEX_HOME=$(mktemp -d)
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin marketplace add "$(pwd)"
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin list
+CODEX_HOME="$TMP_CODEX_HOME" codex plugin add boris-claude-skills@boris-claude-skills-marketplace
+rm -rf "$TMP_CODEX_HOME"
 ```
 
-> **Note:** Both validators pass with exit code `0` and one expected dual-platform warning each: `claude plugin validate` notes that the plugin name contains `claude`, and `agy plugin validate` notes that `commands/` is ignored by Antigravity native plugins (`commands/boris-audit.md` is used by Claude Code; in Antigravity, ask to audit the repo or use the starter prompt).
+> **Note:** `agy plugin validate . --strict` passes with **0 warnings / 0 errors**, and Codex installs cleanly in an isolated `CODEX_HOME`. `claude plugin validate` passes with exit code `0` and one expected warning because the plugin name includes `claude`.
 
 ---
 
@@ -255,7 +288,7 @@ agy plugin validate .
 
 - **Original Thread:** Boris Cherny (`@bcherny`), December 23, 2026 — [x.com/bcherny/status/2135821781680509089](https://x.com/bcherny/status/2135821781680509089)
 - **Automated Code Review & Stewarding Reference:** [t.co/qozYphSZ5k](https://t.co/qozYphSZ5k)
-- This is an **unofficial community plugin** created for educational and productivity purposes. It is not officially affiliated with Anthropic, Google, or Boris Cherny.
+- This is an **unofficial community plugin** created for educational and productivity purposes. It is not officially affiliated with Anthropic, Google, OpenAI, or Boris Cherny.
 
 ## Contributing
 

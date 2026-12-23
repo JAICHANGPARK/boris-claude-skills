@@ -40,7 +40,7 @@ Connect the same everyday work tools you look at—**GitHub, Datadog, Slack, Big
    - Recommend only the high-signal MCP servers that close real blind spots—prefer read-only/least-privilege scopes first.
 3. **Scaffold configuration safely:**
    - Reference `templates/mcp/mcp-stack.example.json` (`${CLAUDE_PLUGIN_ROOT}/templates/mcp/mcp-stack.example.json` in Claude Code, or `../../templates/mcp/mcp-stack.example.json` relative to this skill in Antigravity).
-   - Adapt server entries to **`.mcp.json`** (Claude Code) or **`mcp_config.json`** (Antigravity) using `${ENV_VAR}` placeholders only.
+   - Adapt server entries to **`.mcp.json`** (Claude Code), **`mcp_config.json`** (Antigravity), or **`codex mcp` / `.codex/config.toml`** (OpenAI Codex) using `${ENV_VAR}` placeholders only.
 4. **Log a Context-Gap Postmortem (optional):**
    - For recurring misses, append a crisp 3-line entry to `docs/CONTEXT-GAPS.md` (if desired): *Symptom → Missing Context → Tool/MCP or Doc Added*.
    - Also check whether missing context actually belongs in code as `docs/PRODUCT.md`, `docs/DESIGN.md`, or `docs/SECURITY.md` (`principles-docs`).

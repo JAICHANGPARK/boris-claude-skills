@@ -14,7 +14,7 @@ Giving the agent a real way to verify its own work **end-to-end** is one of the 
 
 ## Core Pattern: Nested `verify` Skills
 
-Place a `verify` skill directly inside `.claude/skills/verify/SKILL.md` at the repo root **and** inside any sub-package/service that needs its own verification steps. You can create as many nested verifiers as needed—the agent automatically discovers the closest relevant one.
+Place a `verify` skill directly inside `.claude/skills/verify/SKILL.md` (Claude Code) or `.agents/skills/verify/SKILL.md` (OpenAI Codex & Antigravity) at the repo root **and** inside any sub-package/service that needs its own verification steps. You can create as many nested verifiers as needed—the agent automatically discovers the closest relevant one.
 
 ```text
 repo/
