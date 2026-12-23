@@ -10,7 +10,7 @@
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-orange.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![Antigravity Plugin](https://img.shields.io/badge/Antigravity-Plugin-4285F4.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
 [![OpenAI Codex Plugin](https://img.shields.io/badge/OpenAI%20Codex-Plugin-10A37F.svg)](https://github.com/JAICHANGPARK/boris-claude-skills)
-[![Unofficial Community Project](https://img.shields.io/badge/Status-Unofficial-lightgrey.svg)](#-出典および免責事項)
+[![Unofficial Community Project](https://img.shields.io/badge/Status-Unofficial-lightgrey.svg)](#出典および免責事項)
 
 [English](README.md) · [한국어](README.ko.md) · [简体中文](README.zh.md) · **日本語**
 

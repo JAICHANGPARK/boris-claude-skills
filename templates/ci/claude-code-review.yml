@@ -30,7 +30,7 @@ jobs:
       - name: Select review effort tier
         id: tier
         run: |
-          CHANGED_LINES=$(git diff --shortstat "origin/${{ github.base_ref }}...HEAD" | awk '{print $4 + $6}')
+          CHANGED_LINES=$(git diff --numstat "origin/${{ github.base_ref }}...HEAD" | awk '$1 ~ /^[0-9]+$/ {sum += $1 + $2} END {print sum + 0}')
           if [ "${CHANGED_LINES:-0}" -gt 500 ]; then
             echo "effort=high" >> "$GITHUB_OUTPUT"
           elif [ "${CHANGED_LINES:-0}" -lt 50 ]; then
